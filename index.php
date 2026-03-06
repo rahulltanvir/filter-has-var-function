@@ -6,7 +6,7 @@
 <?php
 
 if(filter_has_var(INPUT_POST, 'email')){
-    echo "Email submitted";
+    echo "Email Submit";
 }
 
 ?>
