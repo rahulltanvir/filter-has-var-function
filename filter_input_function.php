@@ -1,17 +1,15 @@
-<?php
-
-$term_html = filter_input(INPUT_GET, 'term', FILTER_SANITIZE_SPECIAL_CHARS);
-$term_url = filter_input(INPUT_GET, 'term', FILTER_SANITIZE_ENCODED);
+<?php 
+if(isset($_REQUEST['submit'])){
+    echo filter_input(INPUT_GET,"term",FILTER_VALIDATE_EMAIL);
+}
 
 ?>
-<form action="search.php" method="get">
+<form action="<?php echo $_SERVER["PHP_SELF"] ?>" method="get">
     <label for="term"> Search </label>
-    <input type="search" name="term" id="term" value="<?php echo $term_html ?>">
-    <input type="submit" value="Search">
+    <input type="email" name="term" id="term" value="">
+    <input type="submit" value="submit">
 </form>
 
-<?php
 
-if (null !== $term_html) {
-	echo "The search result for <mark> $term_html </mark>.";
-}
+
+
